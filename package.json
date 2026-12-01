@@ -1,0 +1,14 @@
+{
+  "name": "daily-done",
+  "version": "1.0.0",
+  "description": "A small, secure daily task tracker with a built-in midnight rollover job. Zero runtime dependencies.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Daily Done: a small, private daily task tracker.">
+  <title>Daily Done</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Daily Done
+    </span>
+    <nav id="nav" hidden aria-label="Account">
+      <span id="whoami" class="muted"></span>
+      <button type="button" class="btn ghost" id="btn-settings">Settings</button>
+      <button type="button" class="btn ghost" id="btn-logout">Sign out</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <noscript><p class="card">Daily Done needs JavaScript to run.</p></noscript>
+
+    <!-- Sign in / create account -->
+    <section id="view-auth" hidden>
+      <div class="card auth">
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="muted" id="auth-hint">Sign in to see today's list.</p>
+        <form id="auth-form" novalidate>
+          <label for="auth-username">Username</label>
+          <input id="auth-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <p id="auth-error" class="msg error" role="alert" hidden></p>
+          <button type="submit" class="btn primary" id="auth-submit">Sign in</button>
+        </form>
+        <p class="switch">
+          <span id="auth-switch-text">New here?</span>
+          <button type="button" class="link" id="auth-switch">Create an account</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Today -->
+    <section id="view-app" hidden>
+      <div class="card hero">
+        <p class="eyebrow" id="today-date"></p>
+        <h1 id="today-headline">Today</h1>
+        <progress id="today-progress" max="100" value="0" aria-label="Progress today"></progress>
+        <p class="muted" id="today-streak"></p>
+      </div>
+
+      <div class="card">
+        <h2>Your list</h2>
+        <ul id="task-list" class="tasks"></ul>
+        <p id="empty" class="muted" hidden>Nothing here yet. Add your first task below.</p>
+        <p id="app-error" class="msg error" role="alert" hidden></p>
+        <form id="add-form" class="add" novalidate>
+          <label for="add-title" class="sr-only">New task</label>
+          <input id="add-title" name="title" placeholder="Add a task..." maxlength="100" autocomplete="off" required>
+          <label class="check">
+            <input type="checkbox" id="add-daily" checked>
+            <span>Repeat daily</span>
+          </label>
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Last 14 days</h2>
+        <ol id="history" class="history"></ol>
+        <p id="history-empty" class="muted">Daily summaries appear here after the first midnight rollover.</p>
+      </div>
+      <p class="muted small" id="rollover-note"></p>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" hidden>
+      <div class="card">
+        <div class="row">
+          <h1>Settings</h1>
+          <button type="button" class="btn ghost" id="btn-back">Back</button>
+        </div>
+
+        <h2>Your tasks</h2>
+        <ul id="manage-list" class="tasks"></ul>
+        <p id="manage-empty" class="muted" hidden>No tasks yet.</p>
+      </div>
+
+      <div class="card">
+        <h2>Change password</h2>
+        <form id="pw-form" novalidate>
+          <label for="pw-current">Current password</label>
+          <input id="pw-current" type="password" autocomplete="current-password" maxlength="128" required>
+          <label for="pw-new">New password <span class="muted">(10-128 characters)</span></label>
+          <input id="pw-new" type="password" autocomplete="new-password" maxlength="128" required>
+          <p id="pw-msg" class="msg" role="status" hidden></p>
+          <button type="submit" class="btn primary">Update password</button>
+        </form>
+        <p class="muted small">Changing your password signs out your other devices.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted small">Your data stays on this server. Passwords are hashed and never stored in plain text.</footer>
+</body>
+</html>

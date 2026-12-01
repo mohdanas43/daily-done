@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+
+# Runtime data: contains password hashes and sessions. Never commit.
+data/*
+!data/.gitkeep
